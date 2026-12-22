@@ -1,0 +1,148 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --color-canvas: #f3f5f8;
+  --color-surface: #ffffff;
+  --color-ink: #141923;
+  --color-muted: #5a6577;
+  --color-line: #e2e7ee;
+  --color-accent: #ea580c;
+  --color-accent-hover: #c2410c;
+  --color-accent-soft: #fff4ed;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  button,
+  [role="button"] {
+    cursor: pointer;
+  }
+}
+
+/* Smooth compositor-only animations */
+@keyframes msg-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes voice-bar {
+  0%,
+  100% {
+    transform: scaleY(0.3);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes ring-expand {
+  0% {
+    transform: scale(1);
+    opacity: 0.45;
+  }
+  100% {
+    transform: scale(1.16);
+    opacity: 0;
+  }
+}
+
+@keyframes typing-dot {
+  0%,
+  60%,
+  100% {
+    opacity: 0.3;
+    transform: translateY(0);
+  }
+  30% {
+    opacity: 1;
+    transform: translateY(-3px);
+  }
+}
+
+.animate-msg-in {
+  animation: msg-in 220ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-voice-bar-1 {
+  animation: voice-bar 720ms ease-in-out infinite;
+  transform-origin: center;
+}
+
+.animate-voice-bar-2 {
+  animation: voice-bar 640ms ease-in-out 140ms infinite;
+  transform-origin: center;
+}
+
+.animate-voice-bar-3 {
+  animation: voice-bar 780ms ease-in-out 260ms infinite;
+  transform-origin: center;
+}
+
+.animate-ring-expand {
+  animation: ring-expand 1.4s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.animate-typing-dot-1 {
+  animation: typing-dot 1.2s ease-in-out infinite;
+}
+
+.animate-typing-dot-2 {
+  animation: typing-dot 1.2s ease-in-out 180ms infinite;
+}
+
+.animate-typing-dot-3 {
+  animation: typing-dot 1.2s ease-in-out 360ms infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-msg-in,
+  .animate-voice-bar-1,
+  .animate-voice-bar-2,
+  .animate-voice-bar-3,
+  .animate-ring-expand,
+  .animate-typing-dot-1,
+  .animate-typing-dot-2,
+  .animate-typing-dot-3 {
+    animation: none !important;
+  }
+}
+
+/* Custom subtle scrollbar for chat feed */
+.chat-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+
+.chat-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.chat-scroll::-webkit-scrollbar-thumb {
+  background-color: rgba(20, 25, 35, 0.14);
+  border-radius: 9999px;
+}
+
+.chat-scroll::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(20, 25, 35, 0.25);
+}
+
+.pb-safe {
+  padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+}
